@@ -1,0 +1,13 @@
+{
+  "name": "creating-shared-components",
+  "version": "1.0.0",
+  "description": "Systematic process for identifying repeated UI patterns, designing minimal shared components, and applying them across codebases",
+  "author": {
+    "name": "Josue Chavez",
+    "email": "josschavez@gmail.com",
+    "url": "https://github.com/josschavez"
+  },
+  "repository": "https://github.com/josschavez/creating-shared-components-plugin",
+  "license": "MIT",
+  "keywords": ["components", "ui-patterns", "shared-components", "refactoring", "audit"]
+}
