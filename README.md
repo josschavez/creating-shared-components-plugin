@@ -4,7 +4,7 @@ Claude Code plugin with a systematic process for identifying repeated UI pattern
 
 ## What it does
 
-When you say **"quiero crear un nuevo componente"** or ask to audit UI patterns, Claude follows a 6-phase process:
+When you say **"I want to create a new component"** or ask to audit UI patterns, Claude follows a 6-phase process:
 
 1. **Audit** — Search the codebase for all instances of the pattern
 2. **Present** — Generate a visual HTML report you open in the browser
@@ -17,23 +17,15 @@ It also works when building new features — checks if existing shared component
 
 ## Installation
 
-### From GitHub
-
 ```bash
 claude plugin add https://github.com/josschavez/creating-shared-components-plugin
-```
-
-### Local (for development)
-
-```bash
-claude --plugin-dir /path/to/creating-shared-components-plugin
 ```
 
 ## Usage
 
 The skill activates automatically when you:
 
-- Say "quiero crear un nuevo componente"
+- Say "I want to create a new component"
 - Ask to standardize a repeated UI pattern
 - Ask to audit for reusable components
 - Build a new feature that may need a reusable component

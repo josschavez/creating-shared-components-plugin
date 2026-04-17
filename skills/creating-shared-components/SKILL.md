@@ -1,6 +1,6 @@
 ---
 name: creating-shared-components
-description: Use when the user says "quiero crear un nuevo componente", asks to identify repeated UI patterns, wants to extract shared components, standardize a UI element across the codebase, or is building a new feature that may need a reusable component. Also use when auditing for reusable code or checking if existing shared components cover a new use case.
+description: Use when the user says "I want to create a new component", asks to identify repeated UI patterns, wants to extract shared components, standardize a UI element across the codebase, or is building a new feature that may need a reusable component. Also use when auditing for reusable code or checking if existing shared components cover a new use case.
 ---
 
 # Creating Shared Components
@@ -32,7 +32,7 @@ digraph entry_points {
   "APPLY everywhere" [shape=box];
   "REPORT exclusions" [shape=box];
 
-  "User request" -> "Extracting from existing code?" [label="'quiero crear\nun componente'"];
+  "User request" -> "Extracting from existing code?" [label="'I want to create\na component'"];
   "User request" -> "Building new feature?" [label="new feature"];
   "Extracting from existing code?" -> "AUDIT existing codebase";
   "Building new feature?" -> "CHECK existing shared components";
@@ -81,12 +81,12 @@ Search the entire codebase for the pattern using Grep and Glob. Count exact occu
 
 ```
 Grep: "appearance-none" in components/ and pages/
-  → 22 matches in 17 files
+  -> 22 matches in 17 files
 
 Variations found:
-  - 19 use v-model with string values         → standard
-  - 2 use :value="null" or :value="7"         → non-string, can't use component
-  - 1 needs flex-1 on wrapper div             → layout conflict with inheritAttrs
+  - 19 use v-model with string values         -> standard
+  - 2 use :value="null" or :value="7"         -> non-string, can't use component
+  - 1 needs flex-1 on wrapper div             -> layout conflict with inheritAttrs
 ```
 
 ---
@@ -101,7 +101,7 @@ Create an **HTML file** (not markdown) the user opens in the browser. Use Tailwi
 
 ```html
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>Audit: [Component Name]</title>
@@ -112,19 +112,19 @@ Create an **HTML file** (not markdown) the user opens in the browser. Use Tailwi
 
     <!-- 1. Header: what and how many -->
     <section>
-      <h1 class="text-2xl font-bold">Select con chevron custom</h1>
-      <p class="text-gray-500">22 instancias en 17 archivos — 710 lineas eliminables</p>
+      <h1 class="text-2xl font-bold">Custom select with chevron</h1>
+      <p class="text-gray-500">22 instances in 17 files — 710 lines removable</p>
     </section>
 
     <!-- 2. Side-by-side: repeated code vs proposed component -->
     <section>
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <h3 class="font-semibold mb-2">Codigo actual (repetido 22x)</h3>
+          <h3 class="font-semibold mb-2">Current code (repeated 22x)</h3>
           <pre><!-- 12 lines of repeated code --></pre>
         </div>
         <div>
-          <h3 class="font-semibold mb-2">Con SelectField (2 lines)</h3>
+          <h3 class="font-semibold mb-2">With SelectField (2 lines)</h3>
           <pre><!-- the replacement --></pre>
         </div>
       </div>
@@ -132,20 +132,20 @@ Create an **HTML file** (not markdown) the user opens in the browser. Use Tailwi
 
     <!-- 3. Proposed API: props table -->
     <section>
-      <h2 class="text-lg font-semibold">API propuesta</h2>
+      <h2 class="text-lg font-semibold">Proposed API</h2>
       <table><!-- props, slots, emits --></table>
     </section>
 
     <!-- 4. Variations found -->
     <section>
-      <h2 class="text-lg font-semibold">Variaciones encontradas</h2>
+      <h2 class="text-lg font-semibold">Variations found</h2>
       <!-- cards for each variation with visual mockup -->
     </section>
 
     <!-- 5. Impact summary -->
     <section>
-      <h2 class="text-lg font-semibold">Impacto</h2>
-      <p>22 instancias → ~710 lineas eliminadas</p>
+      <h2 class="text-lg font-semibold">Impact</h2>
+      <p>22 instances -> ~710 lines removed</p>
     </section>
 
   </div>
@@ -192,7 +192,7 @@ Slots: #actions, #filters, default
 **After audit revealed back-link pages couldn't use it, extended with 1 slot:**
 ```
 Props: title, subtitle
-Slots: #nav, #actions, #filters, default    ← added #nav
+Slots: #nav, #actions, #filters, default    <- added #nav
 ```
 
 **Result:** 10/11 pages covered. The 11th (solicitudes) has a two-column layout — genuinely incompatible.
@@ -275,46 +275,46 @@ Work through files systematically in batches of 3-5.
 ### After each batch
 
 ```
-Run tests → verify count matches (e.g. 880/880)
-If a test breaks → fix before continuing
+Run tests -> verify count matches (e.g. 880/880)
+If a test breaks -> fix before continuing
 ```
 
 ### Patterns for different replacement types
 
-**Simple replacement (label + input + error → FormField):**
+**Simple replacement (label + input + error -> FormField):**
 ```vue
 <!-- BEFORE: 4 lines -->
 <div>
-  <label class="label label-required">Nombre</label>
+  <label class="label label-required">Name</label>
   <input v-model="form.name" class="input" :class="{ 'input-error': errors.name }" />
   <p v-if="errors.name" class="mt-1 text-xs text-red-600">{{ errors.name }}</p>
 </div>
 
 <!-- AFTER: 3 lines -->
-<FormField label="Nombre" required :error="errors.name">
+<FormField label="Name" required :error="errors.name">
   <input v-model="form.name" class="input" :class="{ 'input-error': errors.name }" />
 </FormField>
 ```
 
-**Wrapper replacement (page layout → PageTable):**
+**Wrapper replacement (page layout -> PageTable):**
 ```vue
 <!-- BEFORE: 12 lines of header -->
 <div class="page-table">
   <div class="flex items-center justify-between">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900">Pacientes</h1>
-      <p class="text-sm text-gray-500">120 registrados</p>
+      <h1 class="text-2xl font-bold text-gray-900">Patients</h1>
+      <p class="text-sm text-gray-500">120 registered</p>
     </div>
-    <button class="btn-primary">+ Nuevo</button>
+    <button class="btn-primary">+ New</button>
   </div>
   <TblSearch v-model="search" />
   <!-- table content -->
 </div>
 
 <!-- AFTER: component + named slots -->
-<PageTable title="Pacientes" subtitle="120 registrados">
+<PageTable title="Patients" subtitle="120 registered">
   <template #actions>
-    <button class="btn-primary">+ Nuevo</button>
+    <button class="btn-primary">+ New</button>
   </template>
   <template #filters>
     <TblSearch v-model="search" />
@@ -326,9 +326,9 @@ If a test breaks → fix before continuing
 **Slot migration (tabs/KPIs in default slot):**
 ```vue
 <!-- Content that doesn't fit named slots goes in the default slot -->
-<PageTable title="Consultas en curso">
+<PageTable title="Active consultations">
   <template #actions>
-    <button class="btn-secondary">Actualizar</button>
+    <button class="btn-secondary">Refresh</button>
   </template>
 
   <!-- KPI cards in default slot (before the table) -->
